@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "435313764908",
+    "project_id": "ecommapp-ce2e7",
+    "storage_bucket": "ecommapp-ce2e7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:435313764908:android:ca5347f7ebf717b936bf89",
+        "android_client_info": {
+          "package_name": "com.example.event_app_c16_sat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdXNrl6XxUtqo1NG-D3NV7qiZY9yW8x88"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:435313764908:android:a1ad2b98c6b752cb36bf89",
+        "android_client_info": {
+          "package_name": "com.example.news_cloud"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdXNrl6XxUtqo1NG-D3NV7qiZY9yW8x88"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
