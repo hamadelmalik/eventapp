@@ -11,7 +11,8 @@ class AppProvider extends ChangeNotifier {
       notifyListeners();
     }
   }
-///////themefunction/////////
+
+  ///////themefunction/////////
   void changeTheme(ThemeMode newTheme) {
     if (currentTheme == newTheme) return;
     {
@@ -20,4 +21,7 @@ class AppProvider extends ChangeNotifier {
     }
   }
 
+  bool isDark() {
+    return currentTheme == ThemeMode.dark;
+  }
 }

@@ -54,14 +54,14 @@ class _ProfileViewState extends State<ProfileView> {
                         Text(
                           "Hamad Elmalik",
                           style: theme.textTheme.titleLarge?.copyWith(
-                            color: Colors.white,
+                            color: provider.isDark() ? Colors.white :Colors.black,
                           ),
                         ),
                         Text(
                           "Hamadelmalik@gmail.com",
                           style: theme.textTheme.bodyLarge?.copyWith(
                             fontSize: 15,
-                            color: Colors.white,
+                            color: provider.isDark() ? Colors.white :Colors.black,
                           ),
                         ),
                       ],
@@ -75,7 +75,7 @@ class _ProfileViewState extends State<ProfileView> {
           Text(
             local.language,
             style: theme.textTheme.titleLarge?.copyWith(
-              color: Colors.black,
+              color:provider.isDark() ? Colors.white :Colors.black,
               fontSize: 25,
               fontWeight: FontWeight.w700,
             ),
@@ -116,7 +116,7 @@ class _ProfileViewState extends State<ProfileView> {
             child: Text(
               local.theme,
               style: theme.textTheme.titleLarge?.copyWith(
-                color: Colors.black,
+                color: provider.isDark() ? Colors.white :Colors.black,
                 fontSize: 25,
                 fontWeight: FontWeight.w700,
               ),
