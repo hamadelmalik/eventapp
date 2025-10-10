@@ -28,6 +28,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/brid.png
   AssetGenImage get brid => const AssetGenImage('assets/icons/brid.png');
 
+  /// File path: assets/icons/error_icn.png
+  AssetGenImage get errorIcn =>
+      const AssetGenImage('assets/icons/error_icn.png');
+
   /// File path: assets/icons/googleicon.png
   AssetGenImage get googleicon =>
       const AssetGenImage('assets/icons/googleicon.png');
@@ -67,6 +71,10 @@ class $AssetsIconsGen {
   AssetGenImage get soprtIcn =>
       const AssetGenImage('assets/icons/soprt_icn.png');
 
+  /// File path: assets/icons/success_icn.png
+  AssetGenImage get successIcn =>
+      const AssetGenImage('assets/icons/success_icn.png');
+
   /// File path: assets/icons/unselected_favourite.png
   AssetGenImage get unselectedFavourite =>
       const AssetGenImage('assets/icons/unselected_favourite.png');
@@ -87,12 +95,17 @@ class $AssetsIconsGen {
   AssetGenImage get userIcon =>
       const AssetGenImage('assets/icons/user_icon.png');
 
+  /// File path: assets/icons/warning_icn.png
+  AssetGenImage get warningIcn =>
+      const AssetGenImage('assets/icons/warning_icn.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
     frame28,
     birthdayIcn,
     bookClupIcn,
     brid,
+    errorIcn,
     googleicon,
     hidePassIcon,
     locIcn,
@@ -103,11 +116,13 @@ class $AssetsIconsGen {
     selectedHome,
     selectedProfile,
     soprtIcn,
+    successIcn,
     unselectedFavourite,
     unselectedHome,
     unselectedLocation,
     unselectedProfile,
     userIcon,
+    warningIcn,
   ];
 }
 
@@ -148,6 +163,14 @@ class $AssetsImagesGen {
   AssetGenImage get restpassword =>
       const AssetGenImage('assets/images/restpassword.png');
 
+  /// File path: assets/images/routelogo.png
+  AssetGenImage get routelogo =>
+      const AssetGenImage('assets/images/routelogo.png');
+
+  /// File path: assets/images/routlogo.png
+  AssetGenImage get routlogo =>
+      const AssetGenImage('assets/images/routlogo.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
     logo,
@@ -159,6 +182,8 @@ class $AssetsImagesGen {
     forgetPass,
     newbrithday,
     restpassword,
+    routelogo,
+    routlogo,
   ];
 }
 

@@ -1,5 +1,4 @@
 import 'package:event_app_c16_sat/core/theme/color_pallet.dart';
-import 'package:event_app_c16_sat/gen/fonts.gen.dart';
 import 'package:flutter/material.dart';
 
 abstract class AppThemeManager {
@@ -9,7 +8,7 @@ abstract class AppThemeManager {
       centerTitle: true,
       iconTheme: IconThemeData(color: ColorPallet.primaryColor),
       titleTextStyle: TextStyle(
-        fontFamily: FontFamily.inter,
+        // fontFamily: FontFamily.inter,
         fontSize: 24,
         fontWeight: FontWeight.w600,
         color: ColorPallet.primaryColor,
@@ -24,32 +23,32 @@ abstract class AppThemeManager {
     scaffoldBackgroundColor: ColorPallet.scaffoldBackgroundColor,
     textTheme: TextTheme(
       headlineSmall: TextStyle(
-        fontFamily: FontFamily.inter,
+        //  fontFamily: FontFamily.inter,
         fontWeight: FontWeight.w600,
         color: Colors.white,
       ),
       titleLarge: TextStyle(
-        fontFamily: FontFamily.inter,
+        //fontFamily: FontFamily.inter,
         fontWeight: FontWeight.w600,
         color: Colors.white,
       ),
       titleMedium: TextStyle(
-        fontFamily: FontFamily.inter,
+        //   fontFamily: FontFamily.inter,
         fontWeight: FontWeight.w600,
         color: Colors.white,
       ),
       bodyLarge: TextStyle(
-        fontFamily: FontFamily.inter,
+        //  fontFamily: FontFamily.inter,
         fontWeight: FontWeight.w600,
         color: Colors.white,
       ),
       bodyMedium: TextStyle(
-        fontFamily: FontFamily.inter,
+        // fontFamily: FontFamily.inter,
         fontWeight: FontWeight.w600,
         color: Colors.white,
       ),
       bodySmall: TextStyle(
-        fontFamily: FontFamily.inter,
+        // fontFamily: FontFamily.inter,
         fontWeight: FontWeight.w600,
         color: Colors.white,
       ),
@@ -57,6 +56,14 @@ abstract class AppThemeManager {
   );
   static ThemeData darkTheme = ThemeData(
     scaffoldBackgroundColor: ColorPallet.darkScaffoldBackgroundColor,
-  );
 
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: ColorPallet.darkScaffoldBackgroundColor,
+      selectedItemColor: Colors.white,
+      unselectedItemColor: Colors.white,
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: ColorPallet.primaryColor,
+    ),
+  );
 }

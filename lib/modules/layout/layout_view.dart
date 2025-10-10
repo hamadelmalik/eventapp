@@ -1,6 +1,7 @@
 import 'package:event_app_c16_sat/core/route/page_routes_name.dart';
 import 'package:event_app_c16_sat/core/theme/color_pallet.dart';
 import 'package:event_app_c16_sat/gen/assets.gen.dart';
+import 'package:event_app_c16_sat/l10n/app_localizations.dart';
 import 'package:event_app_c16_sat/modules/layout/pages/favourite_view.dart';
 import 'package:event_app_c16_sat/modules/layout/pages/home_view.dart';
 import 'package:event_app_c16_sat/modules/layout/pages/map_view.dart';
@@ -26,6 +27,9 @@ class _LayoutViewState extends State<LayoutView> {
 
   @override
   Widget build(BuildContext context) {
+    final local = AppLocalizations.of(context)!;
+    print('Localization is: $local');
+
     return Scaffold(
       floatingActionButton: Bounceable(
         onTap: () {
@@ -55,23 +59,23 @@ class _LayoutViewState extends State<LayoutView> {
         items: [
           BottomNavigationBarItem(
             icon: Assets.icons.unselectedHome.image(height: 26),
-            label: "Home",
+            label: local.home,
             activeIcon: Assets.icons.selectedHome.image(height: 26),
           ),
           BottomNavigationBarItem(
             icon: Assets.icons.unselectedLocation.image(height: 26),
             activeIcon: Assets.icons.selectLocation.image(height: 26),
-            label: "Map",
+            label: local.maps,
           ),
           BottomNavigationBarItem(
             icon: Assets.icons.unselectedFavourite.image(height: 26),
             activeIcon: Assets.icons.selectedFavourite.image(height: 26),
-            label: "favourite",
+            label: local.favorites,
           ),
           BottomNavigationBarItem(
             icon: Assets.icons.unselectedProfile.image(height: 26),
             activeIcon: Assets.icons.selectedProfile.image(height: 26),
-            label: "Profile",
+            label: local.profile,
           ),
         ],
       ),

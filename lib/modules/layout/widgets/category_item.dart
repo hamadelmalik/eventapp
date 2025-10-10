@@ -1,11 +1,15 @@
 import 'package:event_app_c16_sat/core/theme/color_pallet.dart';
-import 'package:event_app_c16_sat/gen/assets.gen.dart';
-import 'package:event_app_c16_sat/models/category_model.dart';
+import 'package:event_app_c16_sat/core/utils/firestore_services.dart';
+import 'package:event_app_c16_sat/models/event_data.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bounceable/flutter_bounceable.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:intl/intl.dart';
 
 class CategoryItem extends StatelessWidget {
-  final CategoryData  categoryData;
-  const CategoryItem({super.key,required this.categoryData});
+  final EventData eventData;
+
+  const CategoryItem({super.key, required this.eventData});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +20,7 @@ class CategoryItem extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.0),
         image: DecorationImage(
-          image: AssetImage(Assets.images.newbrithday.path),
+          image: AssetImage(eventData.imageUrl),
           fit: BoxFit.cover,
         ),
         color: ColorPallet.primaryColor,
@@ -34,7 +38,7 @@ class CategoryItem extends StatelessWidget {
               borderRadius: BorderRadius.circular(2),
             ),
             child: Text(
-              "21 NOV",
+              DateFormat('dd MMM').format(eventData.selectedDate!),
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyLarge?.copyWith(
                 color: ColorPallet.primaryColor,
@@ -57,7 +61,7 @@ class CategoryItem extends StatelessWidget {
 
               children: [
                 Text(
-                  "This is a Birthday Party ",
+                  eventData.title,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyLarge?.copyWith(
                     color: Colors.black,
@@ -69,12 +73,22 @@ class CategoryItem extends StatelessWidget {
                 ),
 
                 SizedBox(width: 10),
-                Image(
-                  height: 33,
-                  width: 33,
-                  color: ColorPallet.primaryColor,
+                Bounceable(
+                  onTap: () async {
+                    eventData.isFavourite =
+                        !eventData.isFavourite; // <-- toggle القيمة
+                    EasyLoading.show();
 
-                  image: AssetImage(Assets.icons.selectedFavourite.path),
+                    await FirestoreServices.updateEvent(eventData);
+
+                    EasyLoading.dismiss();
+                  },
+                  child: Icon(
+                    eventData.isFavourite
+                        ? Icons.favorite
+                        : Icons.favorite_border,
+                    color: ColorPallet.primaryColor,
+                  ),
                 ),
               ],
             ),

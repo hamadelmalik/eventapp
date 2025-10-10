@@ -1,6 +1,8 @@
 import 'package:event_app_c16_sat/core/theme/color_pallet.dart';
+import 'package:event_app_c16_sat/core/utils/firestore_services.dart';
 import 'package:event_app_c16_sat/gen/assets.gen.dart';
 import 'package:event_app_c16_sat/models/category_model.dart';
+import 'package:event_app_c16_sat/models/event_data.dart';
 import 'package:event_app_c16_sat/modules/layout/widgets/category_item.dart';
 import 'package:event_app_c16_sat/modules/layout/widgets/tabar_item.dart';
 import 'package:flutter/material.dart';
@@ -159,17 +161,70 @@ class _HomeViewState extends State<HomeView> {
             ),
           ),
           SizedBox(height: 10),
-
-          ListView.separated(
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 20),
-            itemBuilder: (context, index) {
-              return CategoryItem(categoryData: categoryList[index]);
+          StreamBuilder(
+            stream: FirestoreServices.getStreamOfEvent(
+              categoryList[_currentIndex].id,
+            ),
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                return Text(snapshot.error.toString());
+              }
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return Center(
+                  child: CircularProgressIndicator(
+                    color: ColorPallet.primaryColor,
+                  ),
+                );
+              }
+              List<EventData> eventList = snapshot.data!.docs.map((e) {
+                return e.data();
+              }).toList();
+              ////////////
+              return ListView.separated(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                itemBuilder: (context, index) {
+                  return CategoryItem(eventData: eventList[index]);
+                },
+                separatorBuilder: (context, index) => SizedBox(height: 10),
+                itemCount:
+                    eventList.length, // أو eventList.length لو عايز الـ events
+              );
             },
-            separatorBuilder: (context, index) => SizedBox(height: 10),
-            itemCount: categoryList.length,
           ),
+
+          ///////////
+
+          // FutureBuilder<List<EventData>>(
+          //    future: FirestoreServices.getAllEvens(),
+          //    builder: (context, snapshot) {
+          //      if (snapshot.hasError) {
+          //        return Text(snapshot.error.toString());
+          //      }
+          //      if (snapshot.connectionState == ConnectionState.waiting) {
+          //        return Center(
+          //          child: CircularProgressIndicator(
+          //            color: ColorPallet.primaryColor,
+          //          ),
+          //        );
+          //      }
+          //
+          //      List<EventData> eventList = snapshot.data ?? [];
+          //
+          //      return ListView.separated(
+          //        shrinkWrap: true,
+          //        physics: NeverScrollableScrollPhysics(),
+          //        padding: EdgeInsets.symmetric(horizontal: 20),
+          //        itemBuilder: (context, index) {
+          //          return CategoryItem(eventData: eventList[index]);
+          //        },
+          //        separatorBuilder: (context, index) => SizedBox(height: 10),
+          //        itemCount:
+          //            eventList.length, // أو eventList.length لو عايز الـ events
+          //      );
+          //    },
+          //  ),
         ],
       ),
     );

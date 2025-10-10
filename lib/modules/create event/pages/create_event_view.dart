@@ -1,3 +1,4 @@
+import 'package:event_app_c16_sat/core/servixes/snackbar_service.dart';
 import 'package:event_app_c16_sat/core/theme/color_pallet.dart';
 import 'package:event_app_c16_sat/core/utils/firestore_services.dart';
 import 'package:event_app_c16_sat/core/validators/validators.dart';
@@ -9,6 +10,7 @@ import 'package:event_app_c16_sat/models/event_data.dart';
 import 'package:event_app_c16_sat/modules/create%20event/widgets/tab_bar_createevent_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:intl/intl.dart';
 
 class CreateEventView extends StatefulWidget {
@@ -62,12 +64,11 @@ class _CreateEventViewState extends State<CreateEventView> {
       floatingActionButton: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10),
         child: CustomBottomWidget(
-          onPressed: () async { // <-- مهم
+          onPressed: () {
             if (_formKey.currentState!.validate()) {
               if (_selectedDate == null) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Please select a date")),
-                );
+                SnackBarService.showErrorMessage("please  insert event title");
+
                 return;
               }
 
@@ -78,11 +79,14 @@ class _CreateEventViewState extends State<CreateEventView> {
                 imageUrl: categoryList[selectedIndex].image,
                 selectedDate: _selectedDate,
               );
+              EasyLoading.show();
 
-              await FirestoreServices.addNewEvent(eventData); // <-- صحيح الآن
+              FirestoreServices.addNewEvent(eventData);
 
-
+              EasyLoading.dismiss();
             }
+            Navigator.pop(context);
+            SnackBarService.showSuccessMessage("Successfully inserted event");
           },
 
           child: Row(
@@ -183,7 +187,10 @@ class _CreateEventViewState extends State<CreateEventView> {
                 child: CustomTextFormFiled(
                   controller: _descriptionController,
                   hintText: ("Event Description"),
-                  validator: (value) => AppValidators.requiredField(value, fieldName: " description  "),
+                  validator: (value) => AppValidators.requiredField(
+                    value,
+                    fieldName: " description  ",
+                  ),
                   maxLine: 3,
                 ),
               ),
