@@ -1,16 +1,46 @@
-# event_app_c16_sat
+# 🎉 Event App C16 SAT
 
-A new Flutter project.
+[![Flutter](https://img.shields.io/badge/Flutter-3.13-blue?logo=flutter)](https://flutter.dev/)
+[![Dart](https://img.shields.io/badge/Dart-3.1-blue?logo=dart)](https://dart.dev/)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![GitHub issues](https://img.shields.io/github/issues/hamadelmalik/eventapp)](https://github.com/hamadelmalik/eventapp/issues)
 
-## Getting Started
+A modern **Flutter** app for managing events, with Firebase integration, real-time updates, dark/light themes, and a clean, responsive layout.
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## 🛠️ Features
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- ✅ View event categories and details
+- ✅ Add, edit, and delete events (Firebase Firestore)
+- ✅ User profile management
+- ✅ Dark & Light theme support
+- ✅ Responsive UI for all mobile devices
+- ✅ State management using Provider
+- ✅ Real-time updates
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Flutter SDK >= 3.0
+- Dart >= 3.0
+- Firebase project (Firestore & Authentication)
+- IDE: VSCode / Android Studio
+
+### Installation
+
+```bash
+# Clone repository
+git clone https://github.com/hamadelmalik/eventapp.git
+
+# Navigate into the project folder
+cd event_app_c16_sat
+
+# Install dependencies
+flutter pub get
+
+# Run the app
+flutter run
