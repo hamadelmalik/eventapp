@@ -1,18 +1,23 @@
-# Event App C16 SAT
+# 🎉 Event App C16 SAT
 
-A Flutter-based event management app for viewing, creating, and managing events with multiple categories, user profiles, and a responsive layout.
+[![Flutter](https://img.shields.io/badge/Flutter-3.13-blue?logo=flutter)](https://flutter.dev/)
+[![Dart](https://img.shields.io/badge/Dart-3.1-blue?logo=dart)](https://dart.dev/)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![GitHub issues](https://img.shields.io/github/issues/hamadelmalik/eventapp)](https://github.com/hamadelmalik/eventapp/issues)
+
+A modern **Flutter** app for managing events, with Firebase integration, real-time updates, dark/light themes, and a clean, responsive layout.
 
 ---
 
 ## 🛠️ Features
 
-- View event categories and details
-- Add new events (with Firebase Firestore integration)
-- User profile management
-- Dark & Light theme support
-- Responsive layout for mobile screens
-- State management with Provider
-- Real-time updates
+- ✅ View event categories and details
+- ✅ Add, edit, and delete events (Firebase Firestore)
+- ✅ User profile management
+- ✅ Dark & Light theme support
+- ✅ Responsive UI for all mobile devices
+- ✅ State management using Provider
+- ✅ Real-time updates
 
 ---
 
@@ -23,10 +28,19 @@ A Flutter-based event management app for viewing, creating, and managing events 
 - Flutter SDK >= 3.0
 - Dart >= 3.0
 - Firebase project (Firestore & Authentication)
-- IDE: VSCode or Android Studio
+- IDE: VSCode / Android Studio
 
 ### Installation
 
-1. Clone the repository:
 ```bash
+# Clone repository
 git clone https://github.com/hamadelmalik/eventapp.git
+
+# Navigate into the project folder
+cd event_app_c16_sat
+
+# Install dependencies
+flutter pub get
+
+# Run the app
+flutter run
