@@ -1,3 +1,4 @@
+import 'package:event_app_c16_sat/core/route/page_routes_name.dart';
 import 'package:event_app_c16_sat/core/theme/color_pallet.dart';
 import 'package:event_app_c16_sat/core/utils/firestore_services.dart';
 import 'package:event_app_c16_sat/gen/assets.gen.dart';
@@ -185,7 +186,15 @@ class _HomeViewState extends State<HomeView> {
                 physics: NeverScrollableScrollPhysics(),
                 padding: EdgeInsets.symmetric(horizontal: 20),
                 itemBuilder: (context, index) {
-                  return CategoryItem(eventData: eventList[index]);
+                  return CategoryItem(
+                    eventData: eventList[index],
+                    onTap: () {
+                      Navigator.of(
+                        context,
+                      ).pushNamed(PageRouteName.eventDetailsView);
+
+                    },
+                  );
                 },
                 separatorBuilder: (context, index) => SizedBox(height: 10),
                 itemCount:
