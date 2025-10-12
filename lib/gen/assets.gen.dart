@@ -14,6 +14,10 @@ import 'package:flutter/widgets.dart';
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/Calendar_Days.png
+  AssetGenImage get calendarDays =>
+      const AssetGenImage('assets/icons/Calendar_Days.png');
+
   /// File path: assets/icons/Frame 28.png
   AssetGenImage get frame28 => const AssetGenImage('assets/icons/Frame 28.png');
 
@@ -101,6 +105,7 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
+    calendarDays,
     frame28,
     birthdayIcn,
     bookClupIcn,
@@ -155,6 +160,10 @@ class $AssetsImagesGen {
   AssetGenImage get forgetPass =>
       const AssetGenImage('assets/images/forget_pass.png');
 
+  /// File path: assets/images/locationimg.png
+  AssetGenImage get locationimg =>
+      const AssetGenImage('assets/images/locationimg.png');
+
   /// File path: assets/images/newbrithday.jpg
   AssetGenImage get newbrithday =>
       const AssetGenImage('assets/images/newbrithday.jpg');
@@ -180,6 +189,7 @@ class $AssetsImagesGen {
     changePass,
     exhiImg,
     forgetPass,
+    locationimg,
     newbrithday,
     restpassword,
     routelogo,
