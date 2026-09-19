@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:event_app_c16_sat/core/route/page_routes_name.dart';
 import 'package:event_app_c16_sat/core/theme/color_pallet.dart';
 import 'package:event_app_c16_sat/gen/assets.gen.dart';
@@ -23,12 +25,14 @@ class _LayoutViewState extends State<LayoutView> {
     FavouriteView(),
     ProfileView(),
   ];
+
   int _currentIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     final local = AppLocalizations.of(context)!;
-    print('Localization is: $local');
+
+    log('Localization is: $local');
 
     return Scaffold(
       floatingActionButton: Bounceable(
@@ -41,26 +45,27 @@ class _LayoutViewState extends State<LayoutView> {
           child: CircleAvatar(
             radius: 24,
             backgroundColor: ColorPallet.primaryColor,
-            child: Icon(Icons.add, color: Colors.white),
+            child: const Icon(Icons.add, color: Colors.white),
           ),
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+
       body: _pages[_currentIndex],
+
       bottomNavigationBar: BottomNavigationBar(
-        onTap: (int index) {
+        currentIndex: _currentIndex,
+        type: BottomNavigationBarType.fixed,
+        onTap: (index) {
           setState(() {
             _currentIndex = index;
           });
         },
-        currentIndex: _currentIndex,
-        type: BottomNavigationBarType.fixed,
-
         items: [
           BottomNavigationBarItem(
             icon: Assets.icons.unselectedHome.image(height: 26),
-            label: local.home,
             activeIcon: Assets.icons.selectedHome.image(height: 26),
+            label: local.home,
           ),
           BottomNavigationBarItem(
             icon: Assets.icons.unselectedLocation.image(height: 26),

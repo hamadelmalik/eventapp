@@ -70,29 +70,27 @@ class SingInView extends StatelessWidget {
                 buttonText: "Login",
               ),
               SizedBox(height: 24),
-          
+
               Row(
-                spacing: 4,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
                     "Don’t Have Account?",
                     style: theme.textTheme.bodyLarge?.copyWith(
                       color: Colors.black,
+                      fontSize: 14,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  Bounceable(
-                    onTap: () {
-                      Navigator.of(context).pushNamed(PageRouteName.singUp);
-                    },
-                    child: Text(
-                      "Create Account",
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: ColorPallet.primaryColor,
-                        fontWeight: FontWeight.w500,
-                        decoration: TextDecoration.underline,
-                        decorationColor: ColorPallet.primaryColor,
-                      ),
+                  const SizedBox(width: 4),
+                  Text(
+                    "Create Account",
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: ColorPallet.primaryColor,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      decoration: TextDecoration.underline,
+                      decorationColor: ColorPallet.primaryColor,
                     ),
                   ),
                 ],
